@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.lejournalastresnoirsactu.cm" }],
+        destination: "https://lejournalastresnoirsactu.cm/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
