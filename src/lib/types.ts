@@ -10,6 +10,9 @@ export interface ArticleImage {
   url?: string;
   width?: number;
   height?: number;
+  /** Point focal (0–1) choisi dans le Studio, pour le recadrage des vignettes. */
+  focalX?: number;
+  focalY?: number;
 }
 
 export interface Article {

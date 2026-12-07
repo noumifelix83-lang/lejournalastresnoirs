@@ -16,7 +16,9 @@ const IMAGE_PROJECTION = `imagePrincipale{
     "legende": legende,
     "url": asset->url,
     "width": asset->metadata.dimensions.width,
-    "height": asset->metadata.dimensions.height
+    "height": asset->metadata.dimensions.height,
+    "focalX": hotspot.x,
+    "focalY": hotspot.y
   }`;
 
 export const ARTICLE_A_LA_UNE_QUERY = defineQuery(`

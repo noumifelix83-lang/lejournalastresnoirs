@@ -60,10 +60,12 @@ export type Article = {
     | "politique"
     | "economie"
     | "societe"
+    | "sport"
     | "cinema"
     | "interview"
     | "artisanat"
     | "high-tech"
+    | "developpement-durable"
     | "musiques-folkloriques"
     | "art-culinaire"
     | "decouverte"
@@ -98,6 +100,7 @@ export type Article = {
         media?: unknown;
         hotspot?: SanityImageHotspot;
         crop?: SanityImageCrop;
+        legende?: string;
         _type: "image";
         _key: string;
       }
@@ -282,7 +285,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/src/lib/sanity/queries.ts
 // Variable: ARTICLE_A_LA_UNE_QUERY
-// Query: *[_type == "article" && aLaUne == true] | order(publieLe desc) [0] {    "slug": slug.current,    rubrique,    titre,    chapo,    "auteur": auteur->nom,    "publieIl_y_a": publieLe,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height  },    aLaUne  }
+// Query: *[_type == "article" && aLaUne == true] | order(publieLe desc) [0] {    "slug": slug.current,    rubrique,    titre,    chapo,    "auteur": auteur->nom,    "publieIl_y_a": publieLe,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "focalX": hotspot.x,    "focalY": hotspot.y  },    aLaUne  }
 export type ARTICLE_A_LA_UNE_QUERY_RESULT = {
   slug: string | null;
   rubrique:
@@ -292,6 +295,7 @@ export type ARTICLE_A_LA_UNE_QUERY_RESULT = {
     | "arts-culture-traditions"
     | "cinema"
     | "decouverte"
+    | "developpement-durable"
     | "diaspora"
     | "economie"
     | "high-tech"
@@ -301,6 +305,7 @@ export type ARTICLE_A_LA_UNE_QUERY_RESULT = {
     | "politique"
     | "portrait"
     | "societe"
+    | "sport"
     | null;
   titre: string | null;
   chapo: string | null;
@@ -311,13 +316,15 @@ export type ARTICLE_A_LA_UNE_QUERY_RESULT = {
     url: string | null;
     width: number | null;
     height: number | null;
+    focalX: number | null;
+    focalY: number | null;
   } | null;
   aLaUne: true;
 } | null;
 
 // Source: ../web/src/lib/sanity/queries.ts
 // Variable: ARTICLES_SECONDAIRES_QUERY
-// Query: *[_type == "article" && aLaUne != true] | order(publieLe desc) [0...$limit] {    "slug": slug.current, rubrique, titre, "publieIl_y_a": publieLe,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height  }  }
+// Query: *[_type == "article" && aLaUne != true] | order(publieLe desc) [0...$limit] {    "slug": slug.current, rubrique, titre, "publieIl_y_a": publieLe,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "focalX": hotspot.x,    "focalY": hotspot.y  }  }
 export type ARTICLES_SECONDAIRES_QUERY_RESULT = Array<{
   slug: string | null;
   rubrique:
@@ -327,6 +334,7 @@ export type ARTICLES_SECONDAIRES_QUERY_RESULT = Array<{
     | "arts-culture-traditions"
     | "cinema"
     | "decouverte"
+    | "developpement-durable"
     | "diaspora"
     | "economie"
     | "high-tech"
@@ -336,6 +344,7 @@ export type ARTICLES_SECONDAIRES_QUERY_RESULT = Array<{
     | "politique"
     | "portrait"
     | "societe"
+    | "sport"
     | null;
   titre: string | null;
   publieIl_y_a: string | null;
@@ -344,12 +353,14 @@ export type ARTICLES_SECONDAIRES_QUERY_RESULT = Array<{
     url: string | null;
     width: number | null;
     height: number | null;
+    focalX: number | null;
+    focalY: number | null;
   } | null;
 }>;
 
 // Source: ../web/src/lib/sanity/queries.ts
 // Variable: ARTICLES_PAR_RUBRIQUE_QUERY
-// Query: *[_type == "article" && rubrique == $rubrique && aLaUne != true]    | order(publieLe desc) [0...$limit] {    "slug": slug.current, rubrique, titre, extrait,    "publieIl_y_a": publieLe,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height  }  }
+// Query: *[_type == "article" && rubrique == $rubrique && aLaUne != true]    | order(publieLe desc) [0...$limit] {    "slug": slug.current, rubrique, titre, extrait,    "publieIl_y_a": publieLe,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "focalX": hotspot.x,    "focalY": hotspot.y  }  }
 export type ARTICLES_PAR_RUBRIQUE_QUERY_RESULT = Array<{
   slug: string | null;
   rubrique:
@@ -359,6 +370,7 @@ export type ARTICLES_PAR_RUBRIQUE_QUERY_RESULT = Array<{
     | "arts-culture-traditions"
     | "cinema"
     | "decouverte"
+    | "developpement-durable"
     | "diaspora"
     | "economie"
     | "high-tech"
@@ -368,6 +380,7 @@ export type ARTICLES_PAR_RUBRIQUE_QUERY_RESULT = Array<{
     | "politique"
     | "portrait"
     | "societe"
+    | "sport"
     | null;
   titre: string | null;
   extrait: string | null;
@@ -377,12 +390,14 @@ export type ARTICLES_PAR_RUBRIQUE_QUERY_RESULT = Array<{
     url: string | null;
     width: number | null;
     height: number | null;
+    focalX: number | null;
+    focalY: number | null;
   } | null;
 }>;
 
 // Source: ../web/src/lib/sanity/queries.ts
 // Variable: ARTICLES_RUBRIQUE_COMPLETE_QUERY
-// Query: *[_type == "article" && rubrique == $rubrique] | order(publieLe desc) [0...$limit] {    "slug": slug.current, rubrique, titre, extrait, chapo,    "publieIl_y_a": publieLe,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height  }  }
+// Query: *[_type == "article" && rubrique == $rubrique] | order(publieLe desc) [0...$limit] {    "slug": slug.current, rubrique, titre, extrait, chapo,    "publieIl_y_a": publieLe,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "focalX": hotspot.x,    "focalY": hotspot.y  }  }
 export type ARTICLES_RUBRIQUE_COMPLETE_QUERY_RESULT = Array<{
   slug: string | null;
   rubrique:
@@ -392,6 +407,7 @@ export type ARTICLES_RUBRIQUE_COMPLETE_QUERY_RESULT = Array<{
     | "arts-culture-traditions"
     | "cinema"
     | "decouverte"
+    | "developpement-durable"
     | "diaspora"
     | "economie"
     | "high-tech"
@@ -401,6 +417,7 @@ export type ARTICLES_RUBRIQUE_COMPLETE_QUERY_RESULT = Array<{
     | "politique"
     | "portrait"
     | "societe"
+    | "sport"
     | null;
   titre: string | null;
   extrait: string | null;
@@ -411,12 +428,14 @@ export type ARTICLES_RUBRIQUE_COMPLETE_QUERY_RESULT = Array<{
     url: string | null;
     width: number | null;
     height: number | null;
+    focalX: number | null;
+    focalY: number | null;
   } | null;
 }>;
 
 // Source: ../web/src/lib/sanity/queries.ts
 // Variable: PORTRAIT_EN_AVANT_QUERY
-// Query: *[_type == "article" && rubrique == "portrait"] | order(publieLe desc) [0] {    citation,    "nom": sujetNom,    "role": sujetRole,    extrait,    "slug": slug.current,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height  }  }
+// Query: *[_type == "article" && rubrique == "portrait"] | order(publieLe desc) [0] {    citation,    "nom": sujetNom,    "role": sujetRole,    extrait,    "slug": slug.current,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "focalX": hotspot.x,    "focalY": hotspot.y  }  }
 export type PORTRAIT_EN_AVANT_QUERY_RESULT = {
   citation: string | null;
   nom: string | null;
@@ -428,12 +447,14 @@ export type PORTRAIT_EN_AVANT_QUERY_RESULT = {
     url: string | null;
     width: number | null;
     height: number | null;
+    focalX: number | null;
+    focalY: number | null;
   } | null;
 } | null;
 
 // Source: ../web/src/lib/sanity/queries.ts
 // Variable: ARTICLE_BY_SLUG_QUERY
-// Query: *[_type == "article" && slug.current == $slug][0] {    "slug": slug.current,    rubrique,    titre,    chapo,    extrait,    corps,    "auteur": auteur->nom,    "auteurRole": auteur->role,    "auteurPhoto": auteur->photo{      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height    },    "publieIl_y_a": publieLe,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height  },    "video": video.asset->url,    aLaUne,    vues  }
+// Query: *[_type == "article" && slug.current == $slug][0] {    "slug": slug.current,    rubrique,    titre,    chapo,    extrait,    corps,    "auteur": auteur->nom,    "auteurRole": auteur->role,    "auteurPhoto": auteur->photo{      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height    },    "publieIl_y_a": publieLe,    "image": imagePrincipale{    "legende": legende,    "url": asset->url,    "width": asset->metadata.dimensions.width,    "height": asset->metadata.dimensions.height,    "focalX": hotspot.x,    "focalY": hotspot.y  },    "video": video.asset->url,    aLaUne,    vues  }
 export type ARTICLE_BY_SLUG_QUERY_RESULT = {
   slug: string | null;
   rubrique:
@@ -443,6 +464,7 @@ export type ARTICLE_BY_SLUG_QUERY_RESULT = {
     | "arts-culture-traditions"
     | "cinema"
     | "decouverte"
+    | "developpement-durable"
     | "diaspora"
     | "economie"
     | "high-tech"
@@ -452,6 +474,7 @@ export type ARTICLE_BY_SLUG_QUERY_RESULT = {
     | "politique"
     | "portrait"
     | "societe"
+    | "sport"
     | null;
   titre: string | null;
   chapo: string | null;
@@ -481,6 +504,7 @@ export type ARTICLE_BY_SLUG_QUERY_RESULT = {
         media?: unknown;
         hotspot?: SanityImageHotspot;
         crop?: SanityImageCrop;
+        legende?: string;
         _type: "image";
         _key: string;
       }
@@ -498,6 +522,8 @@ export type ARTICLE_BY_SLUG_QUERY_RESULT = {
     url: string | null;
     width: number | null;
     height: number | null;
+    focalX: number | null;
+    focalY: number | null;
   } | null;
   video: string | null;
   aLaUne: boolean | null;
@@ -515,12 +541,12 @@ export type TOUS_LES_SLUGS_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "article" && aLaUne == true] | order(publieLe desc) [0] {\n    "slug": slug.current,\n    rubrique,\n    titre,\n    chapo,\n    "auteur": auteur->nom,\n    "publieIl_y_a": publieLe,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height\n  },\n    aLaUne\n  }\n': ARTICLE_A_LA_UNE_QUERY_RESULT;
-    '\n  *[_type == "article" && aLaUne != true] | order(publieLe desc) [0...$limit] {\n    "slug": slug.current, rubrique, titre, "publieIl_y_a": publieLe,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height\n  }\n  }\n': ARTICLES_SECONDAIRES_QUERY_RESULT;
-    '\n  *[_type == "article" && rubrique == $rubrique && aLaUne != true]\n    | order(publieLe desc) [0...$limit] {\n    "slug": slug.current, rubrique, titre, extrait,\n    "publieIl_y_a": publieLe,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height\n  }\n  }\n': ARTICLES_PAR_RUBRIQUE_QUERY_RESULT;
-    '\n  *[_type == "article" && rubrique == $rubrique] | order(publieLe desc) [0...$limit] {\n    "slug": slug.current, rubrique, titre, extrait, chapo,\n    "publieIl_y_a": publieLe,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height\n  }\n  }\n': ARTICLES_RUBRIQUE_COMPLETE_QUERY_RESULT;
-    '\n  *[_type == "article" && rubrique == "portrait"] | order(publieLe desc) [0] {\n    citation,\n    "nom": sujetNom,\n    "role": sujetRole,\n    extrait,\n    "slug": slug.current,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height\n  }\n  }\n': PORTRAIT_EN_AVANT_QUERY_RESULT;
-    '\n  *[_type == "article" && slug.current == $slug][0] {\n    "slug": slug.current,\n    rubrique,\n    titre,\n    chapo,\n    extrait,\n    corps,\n    "auteur": auteur->nom,\n    "auteurRole": auteur->role,\n    "auteurPhoto": auteur->photo{\n      "url": asset->url,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    "publieIl_y_a": publieLe,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height\n  },\n    "video": video.asset->url,\n    aLaUne,\n    vues\n  }\n': ARTICLE_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "article" && aLaUne == true] | order(publieLe desc) [0] {\n    "slug": slug.current,\n    rubrique,\n    titre,\n    chapo,\n    "auteur": auteur->nom,\n    "publieIl_y_a": publieLe,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height,\n    "focalX": hotspot.x,\n    "focalY": hotspot.y\n  },\n    aLaUne\n  }\n': ARTICLE_A_LA_UNE_QUERY_RESULT;
+    '\n  *[_type == "article" && aLaUne != true] | order(publieLe desc) [0...$limit] {\n    "slug": slug.current, rubrique, titre, "publieIl_y_a": publieLe,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height,\n    "focalX": hotspot.x,\n    "focalY": hotspot.y\n  }\n  }\n': ARTICLES_SECONDAIRES_QUERY_RESULT;
+    '\n  *[_type == "article" && rubrique == $rubrique && aLaUne != true]\n    | order(publieLe desc) [0...$limit] {\n    "slug": slug.current, rubrique, titre, extrait,\n    "publieIl_y_a": publieLe,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height,\n    "focalX": hotspot.x,\n    "focalY": hotspot.y\n  }\n  }\n': ARTICLES_PAR_RUBRIQUE_QUERY_RESULT;
+    '\n  *[_type == "article" && rubrique == $rubrique] | order(publieLe desc) [0...$limit] {\n    "slug": slug.current, rubrique, titre, extrait, chapo,\n    "publieIl_y_a": publieLe,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height,\n    "focalX": hotspot.x,\n    "focalY": hotspot.y\n  }\n  }\n': ARTICLES_RUBRIQUE_COMPLETE_QUERY_RESULT;
+    '\n  *[_type == "article" && rubrique == "portrait"] | order(publieLe desc) [0] {\n    citation,\n    "nom": sujetNom,\n    "role": sujetRole,\n    extrait,\n    "slug": slug.current,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height,\n    "focalX": hotspot.x,\n    "focalY": hotspot.y\n  }\n  }\n': PORTRAIT_EN_AVANT_QUERY_RESULT;
+    '\n  *[_type == "article" && slug.current == $slug][0] {\n    "slug": slug.current,\n    rubrique,\n    titre,\n    chapo,\n    extrait,\n    corps,\n    "auteur": auteur->nom,\n    "auteurRole": auteur->role,\n    "auteurPhoto": auteur->photo{\n      "url": asset->url,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    "publieIl_y_a": publieLe,\n    "image": imagePrincipale{\n    "legende": legende,\n    "url": asset->url,\n    "width": asset->metadata.dimensions.width,\n    "height": asset->metadata.dimensions.height,\n    "focalX": hotspot.x,\n    "focalY": hotspot.y\n  },\n    "video": video.asset->url,\n    aLaUne,\n    vues\n  }\n': ARTICLE_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "article"] { "slug": slug.current, "publieLe": publieLe }\n': TOUS_LES_SLUGS_QUERY_RESULT;
   }
 }

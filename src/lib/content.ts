@@ -31,13 +31,15 @@ import {
 const REVALIDATE = { next: { revalidate: 60 } };
 
 /** Normalise la projection GROQ d'une image en `ArticleImage`, ou `undefined` si l'article n'en a pas. */
-function mapImage(img: { legende?: string | null; url?: string | null; width?: number | null; height?: number | null } | null | undefined) {
+function mapImage(img: { legende?: string | null; url?: string | null; width?: number | null; height?: number | null; focalX?: number | null; focalY?: number | null } | null | undefined) {
   if (!img?.url) return img?.legende ? { legende: img.legende } : undefined;
   return {
     legende: img.legende ?? undefined,
     url: img.url,
     width: img.width ?? undefined,
     height: img.height ?? undefined,
+    focalX: img.focalX ?? undefined,
+    focalY: img.focalY ?? undefined,
   };
 }
 

@@ -23,10 +23,27 @@ const portableTextComponents: PortableTextComponents = {
   types: {
     image: ({ value }) => {
       const img = urlForImage(value).width(1600).fit("max").url();
+      // Dimensions lues dans l'identifiant de l'asset ("image-<id>-<L>x<H>-<ext>"),
+      // pour afficher la photo entière, à son format, sans la rogner.
+      const m = /-(\d+)x(\d+)-/.exec(value.asset?._ref ?? "");
+      const w = m ? Number(m[1]) : 1600;
+      const h = m ? Number(m[2]) : 1067;
       return (
-        <div className="relative w-full aspect-[3/2] my-2">
-          <Image src={img} alt={value.alt ?? ""} fill sizes="820px" className="object-cover" />
-        </div>
+        <figure className="my-6">
+          <Image
+            src={img}
+            alt={value.legende ?? ""}
+            width={w}
+            height={h}
+            sizes="(max-width: 820px) 100vw, 820px"
+            className="mx-auto h-auto w-auto max-h-[560px] max-w-full"
+          />
+          {value.legende ? (
+            <figcaption className="mt-2 text-center font-ui text-[13px] leading-snug text-ink/60">
+              {value.legende}
+            </figcaption>
+          ) : null}
+        </figure>
       );
     },
   },

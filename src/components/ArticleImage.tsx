@@ -38,6 +38,11 @@ export function ArticleImage({
           fill
           sizes={sizes}
           className={fit === "contain" ? "object-contain" : "object-cover"}
+          style={
+            fit === "cover" && image.focalX != null && image.focalY != null
+              ? { objectPosition: `${image.focalX * 100}% ${image.focalY * 100}%` }
+              : undefined
+          }
         />
       </div>
     );
